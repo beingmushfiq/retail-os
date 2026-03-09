@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  /* Editorial Light (Fresh) */
+  --background: #fdf2f2; /* brand-cream */
+  --foreground: #1c1c1c; /* brand-charcoal */
+  --primary: #1c1c1c;
+  --secondary: #f1f5f2; /* brand-sage */
+  --accent: #f9d5d5;    /* brand-rose */
+}
+
+.dark {
+  /* Editorial Dark (Premium) */
+  --background: #121212;
+  --foreground: #fdf2f2;
+  --primary: #fdf2f2;
+  --secondary: #1c1c1c;
+  --accent: #f9d5d5;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-inter antialiased overflow-x-hidden transition-colors duration-500;
+    background-image: 
+      radial-gradient(circle at 10% 10%, rgba(249, 213, 213, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 90% 90%, rgba(241, 245, 242, 0.1) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-editorial {
+    @apply font-playfair italic leading-tight;
+  }
+}
+
+@layer components {
+  .editorial-card {
+    @apply overflow-hidden bg-foreground/5 backdrop-blur-sm border border-foreground/10 hover:border-foreground/20 transition-all duration-700;
+  }
+
+  .btn-editorial {
+    @apply px-8 py-4 bg-primary text-background font-medium uppercase tracking-[0.2em] text-[10px] hover:bg-primary/90 transition-all active:scale-95;
+  }
+
+  .nav-link {
+    @apply relative text-[10px] font-bold uppercase tracking-[0.2em] transition-colors hover:text-accent py-2;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-accent transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}
+
+/* Elegant Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-foreground/10 rounded-full hover:bg-accent/50 transition-colors;
+}

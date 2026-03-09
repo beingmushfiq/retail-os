@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  
+  --color-neon-cyan: #08f1f1;
+  --color-neon-purple: #9d00ff;
+  --color-neon-pink: #ff007a;
+  
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  --shadow-neon: var(--shadow-neon);
+  --glass: var(--glass);
+  --glass-border: var(--glass-border);
+}
+
+:root {
+  /* Cyber Light (Fresh) */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --primary: #08f1f1;
+  --secondary: #f1f5f9;
+  
+  --shadow-neon: 0 0 15px rgba(8, 241, 241, 0.2);
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(241, 245, 249, 1);
+}
+
+.dark {
+  /* Cyber Dark (Sleek) */
+  --background: #09090b;
+  --foreground: #fafafa;
+  --primary: #08f1f1;
+  --secondary: #18181b;
+  
+  --shadow-neon: 0 0 15px rgba(8, 241, 241, 0.3);
+  --glass: rgba(18, 18, 18, 0.6);
+  --glass-border: rgba(39, 39, 42, 0.5);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-inter antialiased overflow-x-hidden transition-colors duration-300;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(157, 0, 255, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(8, 241, 241, 0.03) 0%, transparent 40%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-tech {
+    @apply font-orbitron tracking-tighter uppercase;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-3xl transition-all duration-300;
+  }
+
+  .neon-border {
+    @apply border border-primary/30 shadow-neon;
+  }
+
+  .neon-text {
+    @apply text-primary drop-shadow-[0_0_8px_rgba(8,241,241,0.5)];
+  }
+
+  .neon-button {
+    @apply px-6 py-3 rounded-xl font-bold bg-primary text-black shadow-neon hover:scale-105 transition-all active:scale-95;
+  }
+
+  .cyber-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+  }
+
+  .dark .cyber-grid {
+    background-image: 
+      linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-foreground/10 rounded-full hover:bg-primary/50 transition-colors;
+}
